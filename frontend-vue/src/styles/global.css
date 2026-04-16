@@ -1,0 +1,73 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root[data-theme="light"] {
+  --bg-page: #f6f7fb;
+  --bg-card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --nav-bg: #1e293b;
+  --nav-fg: #e2e8f0;
+  --nav-link: #93c5fd;
+  --primary: #2563eb;
+  --err: #b91c1c;
+  --ok: #15803d;
+  --pre-bg: #0f172a;
+  --pre-fg: #e2e8f0;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --nav-bg: #020617;
+  --nav-fg: #e2e8f0;
+  --nav-link: #7dd3fc;
+  --primary: #3b82f6;
+  --err: #f87171;
+  --ok: #4ade80;
+  --pre-bg: #020617;
+  --pre-fg: #e2e8f0;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+}
+
+/* App shell: fluid main column */
+.layout .main {
+  width: 100%;
+  max-width: min(960px, calc(100vw - 1.5rem));
+  margin-left: auto;
+  margin-right: auto;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 1rem) 3rem;
+}
+
+.layout .foot {
+  max-width: min(960px, calc(100vw - 1.5rem));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(0.75rem, 3vw, 1rem);
+  padding-right: clamp(0.75rem, 3vw, 1rem);
+}
+
+@media (max-width: 640px) {
+  .layout .nav {
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    row-gap: 0.5rem;
+  }
+}

@@ -1,0 +1,57 @@
+/C/
+/D/
+$Recycle.Bin/
+
+# Build output directories
+target/
+build/
+out/
+dist/
+
+# Dependency directories
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Package lock files (optional)
+# package-lock.json
+# yarn.lock
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Compiled class files
+*.class
+
+# Maven wrapper (keep .mvn directory but ignore unnecessary files)
+# .mvn/

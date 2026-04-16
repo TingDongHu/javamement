@@ -1,0 +1,72 @@
+# 全栈：`docker compose up -d --build`（postgres + algorithm + java + 前端 Nginx）
+# 仅数据库：`docker compose up -d postgres`，然后 Java 使用 profile localpg，见 backend-java/LOCAL_PERSIST.md
+#
+# 前端默认 http://localhost:3000 ，API 经 Nginx 反代到 Java（浏览器仍用同源 /api，无需改 VITE_API_BASE_URL）
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: job
+      POSTGRES_PASSWORD: job
+      POSTGRES_DB: jobdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U job -d jobdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  algorithm:
+    build:
+      context: ./algorithm-python
+      dockerfile: Dockerfile
+    environment:
+      JAVA_BACKEND_URL: http://java:8080
+      # 与本地 .env 一致：候选人 recommend / embed / 职位向量均用同一嵌入模型（见 embedding_config）
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-jinaai/jina-embeddings-v2-base-zh}
+      EMBEDDING_TRUST_REMOTE_CODE: "true"
+      HF_TOKEN: ${HF_TOKEN:-}
+      MODEL_NAME: ${MODEL_NAME:-gpt-4o-mini}
+      OPENAI_API_BASE: ${OPENAI_API_BASE:-https://api.openai.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8080,http://localhost:3000,http://127.0.0.1:3000
+      SERVICE_API_KEY: ${SERVICE_API_KEY:-dev-shared-secret}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+
+  java:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: docker,prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/jobdb
+      SPRING_DATASOURCE_USERNAME: job
+      SPRING_DATASOURCE_PASSWORD: job
+      APP_PYTHON_BASE_URL: http://algorithm:5000
+      APP_SECURITY_API_KEY: ${SERVICE_API_KEY:-dev-shared-secret}
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      algorithm:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend-vue
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - java
+
+volumes:
+  pgdata: {}

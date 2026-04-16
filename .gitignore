@@ -1,0 +1,80 @@
+# 依赖目录
+node_modules/
+vendor/
+.pnpm-store/
+target/
+.gradle/
+.mvn/
+.venv/
+venv/
+*/venv/
+*/.venv/
+
+# Python缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 其他模型相关大文件
+*.safetensors
+*.onnx
+
+
+
+# 本地环境配置/敏感信息
+.env
+.env.local
+.env.*.local
+*.env
+application-local*.*
+application-dev*.*
+
+
+# IDE/编辑器本地配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.claude/
+
+
+# 本地构建产物
+dist/
+build/
+output/
+*.log
+*.jar
+*.war
+
+# 临时文件/缓存
+.cache/
+.temp/
+tmp/
+*.tmp
+
+# 测试/覆盖率文件
+coverage/
+.nyc_output/
+
+# 本地数据库/备份文件
+*.db
+*.sqlite
+*.sql
+jobdb_backup.sql
+
+# 大体积模型文件
+*.bin
+*.pth
+*.h5
+*.pt
+*.ckpt
+*.model
+algorithm-python/model/
+
+
+# Docker 本地数据
+docker-data/
+*.volume/

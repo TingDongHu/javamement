@@ -1,0 +1,98 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF)
+# Maven Start Up Batch script
+# ----------------------------------------------------------------------------
+
+if [ -z "$MAVEN_SKIP_RC" ]; then
+  if [ -f /usr/local/etc/mavenrc ]; then
+    . /usr/local/etc/mavenrc
+  fi
+  if [ -f /etc/mavenrc ]; then
+    . /etc/mavenrc
+  fi
+  if [ -f "$HOME/.mavenrc" ]; then
+    . "$HOME/.mavenrc"
+  fi
+fi
+
+# OS specific support.
+cygwin=false
+darwin=false
+mingw=false
+case "$(uname)" in
+  CYGWIN*) cygwin=true ;;
+  MINGW*) mingw=true ;;
+  Darwin*) darwin=true ;;
+esac
+
+# Resolve the actual path of the script
+if $cygwin; then
+  [ -n "$JAVA_HOME" ] && JAVA_HOME=$(cygpath --unix "$JAVA_HOME")
+  [ -n "$CLASSPATH" ] && CLASSPATH=$(cygpath --path --unix "$CLASSPATH")
+fi
+
+APP_HOME="$(cd "$(dirname "$0")" && pwd)"
+MAVEN_PROJECTBASEDIR="$APP_HOME"
+
+MAVEN_WRAPPER_JAR="$APP_HOME/.mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES="$APP_HOME/.mvn/wrapper/maven-wrapper.properties"
+
+# Read distribution URL from properties
+DISTRIBUTION_URL=$(grep "distributionUrl" "$MAVEN_WRAPPER_PROPERTIES" | sed 's/distributionUrl=//')
+
+# Default JVM options
+MAVEN_OPTS="${MAVEN_OPTS}"
+
+# Download maven wrapper jar if not present
+if [ ! -f "$MAVEN_WRAPPER_JAR" ]; then
+  WRAPPER_URL=$(grep "wrapperUrl" "$MAVEN_WRAPPER_PROPERTIES" | sed 's/wrapperUrl=//')
+  if command -v curl > /dev/null 2>&1; then
+    curl -o "$MAVEN_WRAPPER_JAR" "$WRAPPER_URL" 2>/dev/null
+  elif command -v wget > /dev/null 2>&1; then
+    wget -O "$MAVEN_WRAPPER_JAR" "$WRAPPER_URL" 2>/dev/null
+  fi
+fi
+
+# Determine JAVA_HOME
+if [ -z "$JAVA_HOME" ]; then
+  JAVA_CMD="java"
+else
+  JAVA_CMD="$JAVA_HOME/bin/java"
+fi
+
+# Determine Maven home directory (download if needed)
+MAVEN_USER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}"
+MAVEN_DIST_DIR="$MAVEN_USER_HOME/wrapper/dists"
+MAVEN_HOME=""
+
+# Try to find existing Maven installation
+DIST_FILENAME=$(echo "$DISTRIBUTION_URL" | sed 's|.*/||')
+DIST_NAME=$(echo "$DIST_FILENAME" | sed 's/-bin\.zip//')
+
+for d in "$MAVEN_DIST_DIR/$DIST_NAME"/*/; do
+  if [ -d "$d" ]; then
+    MAVEN_HOME="$d"
+    break
+  fi
+done
+
+if [ -z "$MAVEN_HOME" ]; then
+  # Download and extract Maven
+  mkdir -p "$MAVEN_DIST_DIR/$DIST_NAME"
+  DIST_ZIP="$MAVEN_DIST_DIR/$DIST_NAME/$DIST_FILENAME"
+  if command -v curl > /dev/null 2>&1; then
+    curl -L -o "$DIST_ZIP" "$DISTRIBUTION_URL"
+  elif command -v wget > /dev/null 2>&1; then
+    wget -O "$DIST_ZIP" "$DISTRIBUTION_URL"
+  fi
+  unzip -q "$DIST_ZIP" -d "$MAVEN_DIST_DIR/$DIST_NAME"
+  MAVEN_HOME=$(find "$MAVEN_DIST_DIR/$DIST_NAME" -maxdepth 1 -type d | grep -v "^$MAVEN_DIST_DIR/$DIST_NAME$" | head -1)
+fi
+
+exec "$JAVA_CMD" \
+  $MAVEN_OPTS \
+  -classpath "$MAVEN_WRAPPER_JAR" \
+  "-Dmaven.home=$MAVEN_HOME" \
+  "-Dmaven.multiModuleProjectDirectory=$MAVEN_PROJECTBASEDIR" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"
